@@ -79,7 +79,7 @@ export default function TopUtilityBar({ user }: TopUtilityBarProps) {
             </Link>
           ) : (
             <Link
-              href="/admin/login"
+              href="/newsletter"
               className="flex items-center space-x-1 text-zinc-700 hover:text-red-700 transition font-medium"
             >
               <UserIcon className="w-3.5 h-3.5" />

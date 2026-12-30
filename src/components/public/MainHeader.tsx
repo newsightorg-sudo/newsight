@@ -141,7 +141,7 @@ export default function MainHeader({
             <Link href="/reporters" className="hover:text-red-700 font-medium">
               Journalists Directory
             </Link>
-            <Link href="/admin/login" className="hover:text-red-700 font-medium">
+            <Link href="/newsletter" className="hover:text-red-700 font-medium">
               Newsroom Staff Login
             </Link>
           </div>
