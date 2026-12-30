@@ -42,31 +42,31 @@ export default function AdminTopHeader({
 
   // Derive human-readable section / breadcrumb from path with clickable links
   function getBreadcrumbs() {
-    const crumbs = [{ label: 'Newsroom', href: '/admin' }];
+    const crumbs = [{ label: 'Newsroom', href: '/ns-9f4a8c2e7b1d6034' }];
 
-    if (pathname === '/admin') {
-      crumbs.push({ label: 'Operations Desk', href: '/admin' });
-    } else if (pathname.startsWith('/admin/articles/create')) {
-      crumbs.push({ label: 'Articles', href: '/admin/articles' });
+    if (pathname === '/ns-9f4a8c2e7b1d6034') {
+      crumbs.push({ label: 'Operations Desk', href: '/ns-9f4a8c2e7b1d6034' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/articles/create')) {
+      crumbs.push({ label: 'Articles', href: '/ns-9f4a8c2e7b1d6034/articles' });
       crumbs.push({ label: 'Compose Story', href: pathname });
     } else if (pathname.includes('/edit')) {
-      crumbs.push({ label: 'Articles', href: '/admin/articles' });
+      crumbs.push({ label: 'Articles', href: '/ns-9f4a8c2e7b1d6034/articles' });
       crumbs.push({ label: 'Edit Story', href: pathname });
-    } else if (pathname.startsWith('/admin/articles')) {
-      crumbs.push({ label: 'Articles & Bylines', href: '/admin/articles' });
-    } else if (pathname.startsWith('/admin/review-queue')) {
-      crumbs.push({ label: 'Review Queue', href: '/admin/review-queue' });
-    } else if (pathname.startsWith('/admin/reporters')) {
-      crumbs.push({ label: 'Reporters & Credentials', href: '/admin/reporters' });
-    } else if (pathname.startsWith('/admin/categories')) {
-      crumbs.push({ label: 'Desks & Categories', href: '/admin/categories' });
-    } else if (pathname.startsWith('/admin/media')) {
-      crumbs.push({ label: 'Media Library', href: '/admin/media' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/articles')) {
+      crumbs.push({ label: 'Articles & Bylines', href: '/ns-9f4a8c2e7b1d6034/articles' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/review-queue')) {
+      crumbs.push({ label: 'Review Queue', href: '/ns-9f4a8c2e7b1d6034/review-queue' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/reporters')) {
+      crumbs.push({ label: 'Reporters & Credentials', href: '/ns-9f4a8c2e7b1d6034/reporters' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/categories')) {
+      crumbs.push({ label: 'Desks & Categories', href: '/ns-9f4a8c2e7b1d6034/categories' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/media')) {
+      crumbs.push({ label: 'Media Library', href: '/ns-9f4a8c2e7b1d6034/media' });
 
-    } else if (pathname.startsWith('/admin/subscribers')) {
-      crumbs.push({ label: 'Subscribers', href: '/admin/subscribers' });
-    } else if (pathname.startsWith('/admin/settings')) {
-      crumbs.push({ label: 'Platform Settings', href: '/admin/settings' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/subscribers')) {
+      crumbs.push({ label: 'Subscribers', href: '/ns-9f4a8c2e7b1d6034/subscribers' });
+    } else if (pathname.startsWith('/ns-9f4a8c2e7b1d6034/settings')) {
+      crumbs.push({ label: 'Platform Settings', href: '/ns-9f4a8c2e7b1d6034/settings' });
     } else {
       crumbs.push({ label: 'Dashboard', href: pathname });
     }
@@ -141,7 +141,7 @@ export default function AdminTopHeader({
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
     } catch (_) {}
-    window.location.href = '/admin/login';
+    window.location.href = '/ns-9f4a8c2e7b1d6034/login';
   }
 
   function handleSearchSubmit(e: React.FormEvent) {

@@ -46,29 +46,29 @@ export default function AdminSidebar({
     {
       groupName: 'NEWSROOM',
       items: [
-        { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-        { name: 'Articles', href: '/admin/articles', icon: FileText },
-        { name: 'Review Queue', href: '/admin/review-queue', icon: CheckSquare, badge: 'Workflow' },
-        { name: 'Reporters & Staff', href: '/admin/reporters', icon: Users, adminOnly: true },
-        { name: 'Categories & Desks', href: '/admin/categories', icon: FolderTree },
+        { name: 'Dashboard', href: '/ns-9f4a8c2e7b1d6034', icon: LayoutDashboard },
+        { name: 'Articles', href: '/ns-9f4a8c2e7b1d6034/articles', icon: FileText },
+        { name: 'Review Queue', href: '/ns-9f4a8c2e7b1d6034/review-queue', icon: CheckSquare, badge: 'Workflow' },
+        { name: 'Reporters & Staff', href: '/ns-9f4a8c2e7b1d6034/reporters', icon: Users, adminOnly: true },
+        { name: 'Categories & Desks', href: '/ns-9f4a8c2e7b1d6034/categories', icon: FolderTree },
       ],
     },
     {
       groupName: 'MEDIA',
       items: [
-        { name: 'Media Library', href: '/admin/media', icon: ImageIcon },
+        { name: 'Media Library', href: '/ns-9f4a8c2e7b1d6034/media', icon: ImageIcon },
       ],
     },
     {
       groupName: 'COMMUNITY',
       items: [
-        { name: 'Subscribers', href: '/admin/subscribers', icon: Mail },
+        { name: 'Subscribers', href: '/ns-9f4a8c2e7b1d6034/subscribers', icon: Mail },
       ],
     },
     {
       groupName: 'SYSTEM',
       items: [
-        { name: 'Platform Settings', href: '/admin/settings', icon: Settings, adminOnly: true },
+        { name: 'Platform Settings', href: '/ns-9f4a8c2e7b1d6034/settings', icon: Settings, adminOnly: true },
       ],
     },
   ];
@@ -77,7 +77,7 @@ export default function AdminSidebar({
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
     } catch (_) {}
-    window.location.href = '/admin/login';
+    window.location.href = '/ns-9f4a8c2e7b1d6034/login';
   }
 
   const sidebarContent = (
@@ -172,7 +172,7 @@ export default function AdminSidebar({
                 </div>
               )}
               {visibleItems.map((item) => {
-                const isActive = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href));
+                const isActive = pathname === item.href || (item.href !== '/ns-9f4a8c2e7b1d6034' && pathname.startsWith(item.href));
                 const Icon = item.icon;
 
                 return (

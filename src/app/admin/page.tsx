@@ -17,7 +17,7 @@ import { formatDate } from '@/lib/utils';
 export default async function AdminDashboardPage() {
   const user = await getCurrentUser();
   if (!user) {
-    redirect('/admin/login');
+    redirect('/ns-9f4a8c2e7b1d6034/login');
   }
 
   const [stats, allArticles, settings, shows, categories] = await Promise.all([
@@ -44,7 +44,7 @@ export default async function AdminDashboardPage() {
       icon: FileText,
       iconColor: 'text-[#16845B]',
       iconBg: 'bg-emerald-50 dark:bg-emerald-950/40',
-      href: '/admin/articles?status=PUBLISHED',
+      href: '/ns-9f4a8c2e7b1d6034/articles?status=PUBLISHED',
     },
     {
       title: 'Draft Articles',
@@ -53,7 +53,7 @@ export default async function AdminDashboardPage() {
       icon: FileText,
       iconColor: 'text-[#356DA8]',
       iconBg: 'bg-[#E3F0FC] dark:bg-[#1A2942]',
-      href: '/admin/articles?status=DRAFT',
+      href: '/ns-9f4a8c2e7b1d6034/articles?status=DRAFT',
     },
     {
       title: 'Pending Reviews',
@@ -62,7 +62,7 @@ export default async function AdminDashboardPage() {
       icon: CheckSquare,
       iconColor: 'text-[#D99018]',
       iconBg: 'bg-amber-50 dark:bg-amber-950/40',
-      href: '/admin/review-queue',
+      href: '/ns-9f4a8c2e7b1d6034/review-queue',
     },
     {
       title: 'Total Reporters',
@@ -71,7 +71,7 @@ export default async function AdminDashboardPage() {
       icon: Users,
       iconColor: 'text-[#1261A6]',
       iconBg: 'bg-blue-50 dark:bg-blue-950/40',
-      href: '/admin/reporters',
+      href: '/ns-9f4a8c2e7b1d6034/reporters',
     },
     {
       title: 'Editorial Desks',
@@ -80,7 +80,7 @@ export default async function AdminDashboardPage() {
       icon: FolderTree,
       iconColor: 'text-[#1261A6]',
       iconBg: 'bg-blue-50 dark:bg-blue-950/40',
-      href: '/admin/categories',
+      href: '/ns-9f4a8c2e7b1d6034/categories',
     },
     {
       title: 'Total Subscribers',
@@ -89,7 +89,7 @@ export default async function AdminDashboardPage() {
       icon: Mail,
       iconColor: 'text-[#7890A8]',
       iconBg: 'bg-slate-100 dark:bg-slate-800/40',
-      href: '/admin/subscribers',
+      href: '/ns-9f4a8c2e7b1d6034/subscribers',
     },
   ];
 
@@ -103,7 +103,7 @@ export default async function AdminDashboardPage() {
         actions={
           <div className="flex items-center gap-2">
             <Link
-              href="/admin/articles/create"
+              href="/ns-9f4a8c2e7b1d6034/articles/create"
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#079FE3] hover:bg-[#1261A6] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
@@ -126,7 +126,7 @@ export default async function AdminDashboardPage() {
             </span>
           </div>
           <Link
-            href="/admin/settings"
+            href="/ns-9f4a8c2e7b1d6034/settings"
             className="text-xs font-bold text-[#D71920] hover:underline shrink-0"
           >
             Configure Banner →
@@ -141,35 +141,35 @@ export default async function AdminDashboardPage() {
             Quick Actions:
           </span>
           <Link
-            href="/admin/articles/create"
+            href="/ns-9f4a8c2e7b1d6034/articles/create"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E3F0FC] dark:bg-[#1A2942] text-[#079FE3] hover:bg-[#079FE3] hover:text-white transition whitespace-nowrap"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Compose Article</span>
           </Link>
           <Link
-            href="/admin/reporters"
+            href="/ns-9f4a8c2e7b1d6034/reporters"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] text-[#174A7E] dark:text-[#B6C3D4] hover:bg-[#E3F0FC] dark:hover:bg-[#1A2942] hover:text-[#079FE3] border border-[#DCE7F2] dark:border-[#27364B] transition whitespace-nowrap"
           >
             <Users className="w-3.5 h-3.5 text-[#079FE3]" />
             <span>Add Reporter</span>
           </Link>
           <Link
-            href="/admin/media"
+            href="/ns-9f4a8c2e7b1d6034/media"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] text-[#174A7E] dark:text-[#B6C3D4] hover:bg-[#E3F0FC] dark:hover:bg-[#1A2942] hover:text-[#079FE3] border border-[#DCE7F2] dark:border-[#27364B] transition whitespace-nowrap"
           >
             <ImageIcon className="w-3.5 h-3.5 text-[#079FE3]" />
             <span>Upload Photos</span>
           </Link>
           <Link
-            href="/admin/categories"
+            href="/ns-9f4a8c2e7b1d6034/categories"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] text-[#174A7E] dark:text-[#B6C3D4] hover:bg-[#E3F0FC] dark:hover:bg-[#1A2942] hover:text-[#079FE3] border border-[#DCE7F2] dark:border-[#27364B] transition whitespace-nowrap"
           >
             <FolderTree className="w-3.5 h-3.5 text-[#079FE3]" />
             <span>Manage Categories</span>
           </Link>
           <Link
-            href="/admin/review-queue"
+            href="/ns-9f4a8c2e7b1d6034/review-queue"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] text-[#174A7E] dark:text-[#B6C3D4] hover:bg-[#E3F0FC] dark:hover:bg-[#1A2942] hover:text-[#079FE3] border border-[#DCE7F2] dark:border-[#27364B] transition whitespace-nowrap"
           >
             <CheckSquare className="w-3.5 h-3.5 text-[#079FE3]" />
@@ -225,7 +225,7 @@ export default async function AdminDashboardPage() {
                   {stats.inReview} Pending
                 </span>
                 <Link
-                  href="/admin/review-queue"
+                  href="/ns-9f4a8c2e7b1d6034/review-queue"
                   className="text-xs font-bold text-[#079FE3] hover:underline"
                 >
                   View All →
@@ -287,7 +287,7 @@ export default async function AdminDashboardPage() {
                 </h2>
               </div>
               <Link
-                href="/admin/articles"
+                href="/ns-9f4a8c2e7b1d6034/articles"
                 className="text-xs font-bold text-[#079FE3] hover:underline"
               >
                 All Articles →
@@ -421,7 +421,7 @@ export default async function AdminDashboardPage() {
                 </h2>
               </div>
               <Link
-                href="/admin/categories"
+                href="/ns-9f4a8c2e7b1d6034/categories"
                 className="text-xs font-bold text-[#079FE3] hover:underline"
               >
                 Configure →
