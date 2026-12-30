@@ -11,6 +11,14 @@ export function proxy(request: NextRequest) {
     pathname === ENCRYPTED_PORTAL_PREFIX ||
     pathname.startsWith(`${ENCRYPTED_PORTAL_PREFIX}/`)
   ) {
+    // If already signed in and visiting /login, redirect straight to dashboard
+    if (
+      pathname === `${ENCRYPTED_PORTAL_PREFIX}/login` &&
+      Boolean(request.cookies.get('newsight_session')?.value)
+    ) {
+      return NextResponse.redirect(new URL(ENCRYPTED_PORTAL_PREFIX, request.url));
+    }
+
     const subPath = pathname.slice(ENCRYPTED_PORTAL_PREFIX.length) || '';
     const targetUrl = new URL(`/admin${subPath}`, request.url);
     targetUrl.search = request.nextUrl.search;
