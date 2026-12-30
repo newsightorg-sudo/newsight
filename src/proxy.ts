@@ -23,6 +23,11 @@ export function proxy(request: NextRequest) {
     if (!hasSession) {
       return NextResponse.rewrite(new URL('/_not-found', request.url), { status: 404 });
     }
+    // If authenticated, redirect /admin/* to the encrypted portal prefix
+    const subPath = pathname.slice('/admin'.length) || '';
+    const portalUrl = new URL(`${ENCRYPTED_PORTAL_PREFIX}${subPath}`, request.url);
+    portalUrl.search = request.nextUrl.search;
+    return NextResponse.redirect(portalUrl);
   }
 
   return NextResponse.next();
