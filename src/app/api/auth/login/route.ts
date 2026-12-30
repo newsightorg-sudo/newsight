@@ -10,10 +10,22 @@ import {
   sanitizeString,
   logSecurityAudit,
   safeErrorResponse,
+  isIpTemporarilyBlocked,
+  recordFailedLoginAttempt,
+  clearFailedLoginAttempts,
 } from '@/lib/security';
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
+
+  // 0. Check temporary IP block from repeated failed logins
+  const ipBlock = isIpTemporarilyBlocked(ip);
+  if (ipBlock.blocked) {
+    return NextResponse.json(
+      { error: 'Too many failed login attempts. Your IP is temporarily blocked.' },
+      { status: 429, headers: { 'Retry-After': String(ipBlock.retryAfterSeconds) } }
+    );
+  }
 
   // 1. CSRF Origin validation
   if (!verifyCsrfOrigin(req)) {
@@ -55,9 +67,12 @@ export async function POST(req: Request) {
 
     const user = await verifyUserCredentials(email, password);
     if (!user) {
+      recordFailedLoginAttempt(ip);
       logSecurityAudit('AUTH_LOGIN_FAILED', { email, ip, status: 'FAILED' });
       return NextResponse.json({ error: 'Invalid newsroom email or credentials.' }, { status: 401 });
     }
+
+    clearFailedLoginAttempts(ip);
 
     // Generate authenticated session token
     const token = await createSessionToken(user);

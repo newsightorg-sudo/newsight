@@ -344,6 +344,39 @@ async function runTestSuite() {
   }
 
   // --------------------------------------------------------------------------
+  // TEST SUITE 8: AES-256-GCM Encryption, SSRF & IP Brute-Force Blocking
+  // --------------------------------------------------------------------------
+  console.log('\n--- Suite 8: AES-256-GCM Encryption, SSRF & IP Blocking ---');
+  {
+    const {
+      encryptSensitiveData,
+      decryptSensitiveData,
+      isSafeExternalUrl,
+      isIpTemporarilyBlocked,
+      recordFailedLoginAttempt,
+      clearFailedLoginAttempts,
+    } = await import('../src/lib/security');
+
+    const secret = 'sensitive-newsroom-token-123';
+    const encrypted = encryptSensitiveData(secret);
+    assert(encrypted !== secret && encrypted.split(':').length === 3, 'AES-256-GCM produces iv:authTag:ciphertext');
+    assert(decryptSensitiveData(encrypted) === secret, 'AES-256-GCM decrypts back to original plaintext');
+
+    assert(isSafeExternalUrl('https://newsight.media/article') === true, 'Public HTTPS URL permitted');
+    assert(isSafeExternalUrl('http://127.0.0.1:8080/admin') === false, 'SSRF: loopback IPv4 blocked');
+    assert(isSafeExternalUrl('http://169.254.169.254/latest/meta-data/') === false, 'SSRF: cloud metadata IP blocked');
+    assert(isSafeExternalUrl('http://192.168.1.1/') === false, 'SSRF: private LAN IP blocked');
+    assert(isSafeExternalUrl('file:///etc/passwd') === false, 'SSRF: non-HTTP scheme blocked');
+
+    const testIp = '203.0.113.99';
+    clearFailedLoginAttempts(testIp);
+    for (let i = 0; i < 10; i++) recordFailedLoginAttempt(testIp);
+    assert(isIpTemporarilyBlocked(testIp).blocked === true, 'Abusive IP temporarily blocked after 10 failed logins');
+    clearFailedLoginAttempts(testIp);
+    assert(isIpTemporarilyBlocked(testIp).blocked === false, 'IP block cleared on successful login');
+  }
+
+  // --------------------------------------------------------------------------
   // SUMMARY RESULTS
   // --------------------------------------------------------------------------
   console.log('\n================================================================');
