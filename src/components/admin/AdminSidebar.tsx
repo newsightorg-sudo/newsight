@@ -139,7 +139,7 @@ export default function AdminSidebar({
             </div>
           </div>
           <Link
-            href="/admin/settings"
+            href="/ns-9f4a8c2e7b1d6034/settings"
             title="Account Settings"
             className="p-1.5 rounded-lg text-[#356DA8] dark:text-[#B6C3D4] hover:text-[#087FC1] dark:hover:text-white hover:bg-white/80 dark:hover:bg-[#1A2942] transition"
           >

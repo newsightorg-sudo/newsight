@@ -167,7 +167,7 @@ export default function AdminTopHeader({
         {/* Clean Interactive Breadcrumb Bar */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs truncate">
           <Link
-            href="/admin"
+            href="/ns-9f4a8c2e7b1d6034"
             className="p-1 rounded text-[#71869C] dark:text-[#7890A8] hover:text-[#079FE3] hover:bg-[#F0F7FD] dark:hover:bg-[#131F32] transition"
             title="Newsroom Operations Center"
           >
@@ -243,7 +243,7 @@ export default function AdminTopHeader({
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
                   <Link
-                    href="/admin/articles/create"
+                    href="/ns-9f4a8c2e7b1d6034/articles/create"
                     onClick={() => setIsSearchFocused(false)}
                     className="flex items-center gap-2 p-2 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] hover:bg-[#E5F2FC] dark:hover:bg-[#1A2942] text-[#174A7E] dark:text-[#F4F7FB] transition font-semibold"
                   >
@@ -251,7 +251,7 @@ export default function AdminTopHeader({
                     <span>Create New Story</span>
                   </Link>
                   <Link
-                    href="/admin/review-queue"
+                    href="/ns-9f4a8c2e7b1d6034/review-queue"
                     onClick={() => setIsSearchFocused(false)}
                     className="flex items-center gap-2 p-2 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] hover:bg-[#E5F2FC] dark:hover:bg-[#1A2942] text-[#174A7E] dark:text-[#F4F7FB] transition font-semibold"
                   >
@@ -259,7 +259,7 @@ export default function AdminTopHeader({
                     <span>Review Queue</span>
                   </Link>
                   <Link
-                    href="/admin/reporters"
+                    href="/ns-9f4a8c2e7b1d6034/reporters"
                     onClick={() => setIsSearchFocused(false)}
                     className="flex items-center gap-2 p-2 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] hover:bg-[#E5F2FC] dark:hover:bg-[#1A2942] text-[#174A7E] dark:text-[#F4F7FB] transition font-semibold"
                   >
@@ -267,7 +267,7 @@ export default function AdminTopHeader({
                     <span>Reporters & Staff</span>
                   </Link>
                   <Link
-                    href="/admin/settings"
+                    href="/ns-9f4a8c2e7b1d6034/settings"
                     onClick={() => setIsSearchFocused(false)}
                     className="flex items-center gap-2 p-2 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] hover:bg-[#E5F2FC] dark:hover:bg-[#1A2942] text-[#174A7E] dark:text-[#F4F7FB] transition font-semibold"
                   >
@@ -322,7 +322,7 @@ export default function AdminTopHeader({
       <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
         {/* Prominent Quick "+ Story" Button */}
         <Link
-          href="/admin/articles/create"
+          href="/ns-9f4a8c2e7b1d6034/articles/create"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#079FE3] hover:bg-[#1261A6] text-white text-xs font-bold rounded-lg transition shadow-xs shadow-[#079FE3]/20 cursor-pointer"
           title="Compose and publish new story"
         >
@@ -380,7 +380,7 @@ export default function AdminTopHeader({
               </div>
               <div className="p-3 space-y-2">
                 <Link
-                  href="/admin/review-queue"
+                  href="/ns-9f4a8c2e7b1d6034/review-queue"
                   onClick={() => setNotifDropdownOpen(false)}
                   className="flex items-center justify-between p-2 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] hover:bg-[#E5F2FC] dark:hover:bg-[#1A2942] transition"
                 >
@@ -395,7 +395,7 @@ export default function AdminTopHeader({
                 </Link>
 
                 <Link
-                  href="/admin/subscribers"
+                  href="/ns-9f4a8c2e7b1d6034/subscribers"
                   onClick={() => setNotifDropdownOpen(false)}
                   className="flex items-center justify-between p-2 rounded-lg bg-[#F0F7FD] dark:bg-[#0D1626] hover:bg-[#E5F2FC] dark:hover:bg-[#1A2942] transition"
                 >
@@ -450,7 +450,7 @@ export default function AdminTopHeader({
 
               <div className="py-1">
                 <Link
-                  href="/admin/articles"
+                  href="/ns-9f4a8c2e7b1d6034/articles"
                   onClick={() => setUserDropdownOpen(false)}
                   className="flex items-center gap-2 px-4 py-2 text-[#294767] dark:text-[#B6C3D4] hover:bg-[#F0F7FD] dark:hover:bg-[#1A2942] hover:text-[#087FC1] transition"
                 >
@@ -460,7 +460,7 @@ export default function AdminTopHeader({
 
                 {userRole === 'SUPER_ADMIN' && (
                   <Link
-                    href="/admin/reporters"
+                    href="/ns-9f4a8c2e7b1d6034/reporters"
                     onClick={() => setUserDropdownOpen(false)}
                     className="flex items-center gap-2 px-4 py-2 text-[#294767] dark:text-[#B6C3D4] hover:bg-[#F0F7FD] dark:hover:bg-[#1A2942] hover:text-[#087FC1] transition"
                   >
@@ -470,7 +470,7 @@ export default function AdminTopHeader({
                 )}
 
                 <Link
-                  href="/admin/settings"
+                  href="/ns-9f4a8c2e7b1d6034/settings"
                   onClick={() => setUserDropdownOpen(false)}
                   className="flex items-center gap-2 px-4 py-2 text-[#294767] dark:text-[#B6C3D4] hover:bg-[#F0F7FD] dark:hover:bg-[#1A2942] hover:text-[#087FC1] transition"
                 >
