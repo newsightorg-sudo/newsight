@@ -1,14 +1,26 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const ENCRYPTED_PORTAL_PREFIX = '/ns-9f4a8c2e7b1d6034';
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith('/admin')) {
-    const hasStaffGate = request.cookies.get('newsight_staff_gate')?.value === '1';
-    const hasSession = Boolean(request.cookies.get('newsight_session')?.value);
+  // 1. Encrypted staff/admin/reporter portal prefix -> internally rewrite to /admin/*
+  if (
+    pathname === ENCRYPTED_PORTAL_PREFIX ||
+    pathname.startsWith(`${ENCRYPTED_PORTAL_PREFIX}/`)
+  ) {
+    const subPath = pathname.slice(ENCRYPTED_PORTAL_PREFIX.length) || '';
+    const targetUrl = new URL(`/admin${subPath}`, request.url);
+    targetUrl.search = request.nextUrl.search;
+    return NextResponse.rewrite(targetUrl);
+  }
 
-    if (!hasStaffGate && !hasSession) {
+  // 2. Block direct /admin and /admin/* access from customers/public
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const hasSession = Boolean(request.cookies.get('newsight_session')?.value);
+    if (!hasSession) {
       return NextResponse.rewrite(new URL('/_not-found', request.url), { status: 404 });
     }
   }
@@ -17,5 +29,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/admin/:path*', '/ns-9f4a8c2e7b1d6034/:path*', '/ns-9f4a8c2e7b1d6034'],
 };
