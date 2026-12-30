@@ -28,8 +28,7 @@ export default function AdminLoginPage() {
 
       const data = await res.json();
       if (res.ok) {
-        router.push('/admin');
-        router.refresh();
+        window.location.href = '/ns-9f4a8c2e7b1d6034';
       } else {
         setError(data.error || 'Invalid newsroom credentials.');
       }
