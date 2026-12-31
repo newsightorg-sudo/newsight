@@ -77,15 +77,7 @@ export default function TopUtilityBar({ user }: TopUtilityBarProps) {
               <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
               <span>Newsroom CMS ({user.name.split(' ')[0]})</span>
             </Link>
-          ) : (
-            <Link
-              href="/newsletter"
-              className="flex items-center space-x-1 text-zinc-700 hover:text-red-700 transition font-medium"
-            >
-              <UserIcon className="w-3.5 h-3.5" />
-              <span>Editorial Sign In</span>
-            </Link>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

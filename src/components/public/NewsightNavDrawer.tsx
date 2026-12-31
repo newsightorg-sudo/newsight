@@ -352,26 +352,7 @@ export default function NewsightNavDrawer({
                   </button>
                 </div>
               </div>
-            ) : (
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <span className="font-bold text-[#174A7E] dark:text-[#F4F7FB] block">
-                    Reader Account
-                  </span>
-                  <span className="text-[10px] text-[#71869C]">
-                    Daily briefings &amp; newsletter updates
-                  </span>
-                </div>
-                <Link
-                  href="/newsletter"
-                  onClick={onClose}
-                  className="px-3.5 py-1.5 bg-[#D71920] hover:bg-red-700 text-xs font-bold text-white uppercase tracking-wider rounded-lg shadow-xs transition flex items-center gap-1.5 shrink-0"
-                >
-                  <User className="w-3.5 h-3.5 text-white" />
-                  <span>Sign In</span>
-                </Link>
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
       </aside>

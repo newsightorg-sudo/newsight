@@ -618,16 +618,7 @@ export default function NewsightHeader({
                     </div>
                   )}
                 </div>
-              ) : (
-                <Link
-                  href="/newsletter"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D71920] hover:bg-red-700 text-white rounded-lg text-xs font-bold transition shadow-xs shadow-red-500/20 shrink-0"
-                  title="Sign In / Subscribe"
-                >
-                  <UserIcon className="w-3.5 h-3.5 text-white" />
-                  <span className="font-bold text-white tracking-wide">Sign In</span>
-                </Link>
-              )}
+              ) : null}
             </div>
 
           </div>
