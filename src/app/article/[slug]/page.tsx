@@ -9,6 +9,7 @@ import {
 import { getCurrentUser } from '@/lib/auth';
 import { formatDate } from '@/lib/utils';
 import { sanitizeHtml } from '@/lib/security';
+import { SITE_URL, SITE_NAME, buildBreadcrumbJsonLd } from '@/lib/seo';
 import PublicLayout from '@/components/public/PublicLayout';
 import ReadingProgressBar from '@/components/public/ReadingProgressBar';
 import SocialShareBar from '@/components/public/SocialShareBar';
@@ -28,16 +29,47 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = await getArticleBySlug(slug);
   if (!article) return { title: 'Article Not Found | NEWSIGHT' };
 
+  const canonicalUrl = `${SITE_URL}/article/${article.slug}`;
+  const ogImage = article.featured_image || `${SITE_URL}/logo3.png`;
+  const keywords = [
+    article.category_name,
+    article.district ? `${article.district} News` : null,
+    'Kerala News',
+    'Latest Kerala News',
+    SITE_NAME,
+  ].filter(Boolean) as string[];
+
   return {
-    title: `${article.title} | NEWSIGHT`,
+    title: article.title,
     description: article.deck,
+    keywords,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: article.title,
       description: article.deck,
-      images: [article.featured_image],
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
       type: 'article',
       publishedTime: article.published_at || undefined,
-      authors: [article.reporter_name || 'NEWSIGHT'],
+      modifiedTime: article.updated_at || article.published_at || undefined,
+      section: article.category_name || 'News',
+      authors: [article.reporter_name || SITE_NAME],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.deck,
+      images: [ogImage],
     },
   };
 }
@@ -57,35 +89,55 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     getCommentsForArticle(article.id)
   ]);
 
+  const articleUrl = `${SITE_URL}/article/${article.slug}`;
+
   // Schema.org NewsArticle structured data
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
     headline: article.title,
     description: article.deck,
-    image: [article.featured_image],
-    datePublished: article.published_at,
-    dateModified: article.updated_at || article.published_at,
+    image: [article.featured_image || `${SITE_URL}/logo3.png`],
+    datePublished: article.published_at || article.created_at,
+    dateModified: article.updated_at || article.published_at || article.created_at,
+    articleSection: article.category_name || 'News',
     author: [{
       '@type': 'Person',
-      name: article.reporter_name,
-      jobTitle: article.reporter_title,
+      name: article.reporter_name || SITE_NAME,
+      jobTitle: article.reporter_title || 'Correspondent',
     }],
     publisher: {
-      '@type': 'Organization',
-      name: 'NEWSIGHT',
+      '@type': 'NewsMediaOrganization',
+      name: SITE_NAME,
+      url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://newsight.media/logo3.png',
+        url: `${SITE_URL}/logo3.png`,
       },
     },
   };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_URL },
+    ...(article.category_name && article.category_slug
+      ? [{ name: article.category_name, url: `${SITE_URL}/category/${article.category_slug}` }]
+      : []),
+    { name: article.title, url: articleUrl },
+  ]);
 
   return (
     <PublicLayout user={user} settings={settings}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       <ReadingProgressBar />
 
