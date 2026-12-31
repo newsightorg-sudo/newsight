@@ -15,7 +15,7 @@ export async function GET() {
         a.is_opinion, a.is_sponsored, a.reading_time_minutes, a.district, a.source_attribution,
         a.correction_notice, a.published_at, a.updated_at, a.created_at, a.views_count,
         c.name as category_name, c.slug as category_slug, c.color as category_color,
-        r.name as reporter_name, r.slug as reporter_slug, r.avatar_url as reporter_avatar, r.role as reporter_title
+        r.name as reporter_name, r.slug as reporter_slug, r.avatar_url as reporter_avatar, r.title as reporter_title
       FROM articles a
       LEFT JOIN categories c ON a.category_id = c.id OR a.category_id = c.slug
       LEFT JOIN reporters r ON a.reporter_id = r.id
