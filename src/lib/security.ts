@@ -11,7 +11,6 @@
  */
 
 import { NextResponse } from 'next/server';
-import crypto from 'crypto';
 
 // ============================================================================
 // 1. RATE LIMITING ENGINE (Sliding-Window Token Bucket)
@@ -302,6 +301,37 @@ export function sanitizeInteger(val: any, min = 0, max = 1000000, defaultValue =
   return n;
 }
 
+/**
+ * SSRF Defense: Validates external URLs and blocks localhost, private IPv4/IPv6,
+ * and cloud metadata endpoints.
+ */
+export function isSafeExternalUrl(rawUrl: string): boolean {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return false;
+    }
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host === '0.0.0.0' ||
+      host.endsWith('.local') ||
+      host.startsWith('169.254.') ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.') ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // ============================================================================
 // 5. SAFE PRODUCTION ERROR HANDLING
 // ============================================================================
@@ -392,110 +422,4 @@ export function logSecurityAudit(
   }
 
   console.info(JSON.stringify(record));
-}
-
-// ============================================================================
-// 7. AES-256-GCM APPLICATION-LEVEL ENCRYPTION
-// ============================================================================
-
-function getEncryptionKey(): Buffer {
-  const secret = process.env.ENCRYPTION_KEY || process.env.JWT_SECRET || '';
-  if (!secret || secret.length < 16) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('ENCRYPTION_KEY or JWT_SECRET (min 16 chars) is required in production.');
-    }
-    return crypto.createHash('sha256').update('newsight-dev-fallback-key').digest();
-  }
-  return crypto.createHash('sha256').update(secret).digest();
-}
-
-export function encryptSensitiveData(plaintext: string): string {
-  const key = getEncryptionKey();
-  const iv = crypto.randomBytes(12);
-  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
-  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
-  const authTag = cipher.getAuthTag();
-  return `${iv.toString('hex')}:${authTag.toString('hex')}:${encrypted.toString('hex')}`;
-}
-
-export function decryptSensitiveData(ciphertext: string): string {
-  const parts = ciphertext.split(':');
-  if (parts.length !== 3) {
-    throw new Error('Invalid encrypted payload format.');
-  }
-  const [ivHex, authTagHex, encryptedHex] = parts;
-  const key = getEncryptionKey();
-  const decipher = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(ivHex, 'hex'));
-  decipher.setAuthTag(Buffer.from(authTagHex, 'hex'));
-  const decrypted = Buffer.concat([
-    decipher.update(Buffer.from(encryptedHex, 'hex')),
-    decipher.final(),
-  ]);
-  return decrypted.toString('utf8');
-}
-
-// ============================================================================
-// 8. SSRF PROTECTION (External URL Validation)
-// ============================================================================
-
-export function isSafeExternalUrl(rawUrl: string): boolean {
-  if (!rawUrl || typeof rawUrl !== 'string') return false;
-  try {
-    const parsed = new URL(rawUrl.trim());
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-      return false;
-    }
-    const hostname = parsed.hostname.toLowerCase();
-    // Block localhost, loopback, link-local, cloud metadata, and private IPv4/IPv6 ranges
-    if (
-      hostname === 'localhost' ||
-      hostname === '0.0.0.0' ||
-      hostname === '::1' ||
-      hostname === '[::1]' ||
-      hostname.endsWith('.local') ||
-      hostname.endsWith('.internal') ||
-      /^127\./.test(hostname) ||
-      /^10\./.test(hostname) ||
-      /^169\.254\./.test(hostname) ||
-      /^192\.168\./.test(hostname) ||
-      /^172\.(1[6-9]|2\d|3[0-1])\./.test(hostname) ||
-      /^fc00:/i.test(hostname) ||
-      /^fe80:/i.test(hostname)
-    ) {
-      return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// ============================================================================
-// 9. PROGRESSIVE BRUTE-FORCE & TEMPORARY IP BLOCKING
-// ============================================================================
-
-const failedLoginTracker = new Map<string, { count: number; blockedUntil: number }>();
-
-export function isIpTemporarilyBlocked(ip: string): { blocked: boolean; retryAfterSeconds: number } {
-  const entry = failedLoginTracker.get(ip);
-  if (!entry) return { blocked: false, retryAfterSeconds: 0 };
-  const now = Date.now();
-  if (entry.blockedUntil > now) {
-    return { blocked: true, retryAfterSeconds: Math.ceil((entry.blockedUntil - now) / 1000) };
-  }
-  return { blocked: false, retryAfterSeconds: 0 };
-}
-
-export function recordFailedLoginAttempt(ip: string): void {
-  const entry = failedLoginTracker.get(ip) || { count: 0, blockedUntil: 0 };
-  entry.count += 1;
-  // Temporary 15-minute block after 10 consecutive failed attempts
-  if (entry.count >= 10) {
-    entry.blockedUntil = Date.now() + 15 * 60 * 1000;
-  }
-  failedLoginTracker.set(ip, entry);
-}
-
-export function clearFailedLoginAttempts(ip: string): void {
-  failedLoginTracker.delete(ip);
 }

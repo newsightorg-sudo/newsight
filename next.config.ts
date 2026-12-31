@@ -30,6 +30,10 @@ const securityHeaders = [
     value: 'same-origin',
   },
   {
+    key: 'Cross-Origin-Resource-Policy',
+    value: 'same-site',
+  },
+  {
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",

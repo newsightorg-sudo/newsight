@@ -51,7 +51,7 @@ export async function seedDatabase() {
 
   insertUser.run(
     'usr-1',
-    'Siddharth Nair',
+    'Admin',
     'editor@dailysignal.com',
     superAdminPass,
     'SUPER_ADMIN',
